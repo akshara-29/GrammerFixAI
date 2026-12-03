@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Writing history — Polish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Polish home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>polish<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#checker">Checker</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="contact.html">Contact us</a></nav>
+    <div class="account-actions" id="guest-actions"><a class="nav-button sign-in-link" href="login.html">Log in</a><a class="top-cta" href="register.html">Register <span aria-hidden="true">↗</span></a></div>
+    <div class="account-actions" id="user-actions" hidden><span class="user-greeting" id="user-greeting"></span><a class="top-cta logout-button" href="logout.html">Log out <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main class="standalone-main history-main">
+    <section class="standalone-card history-page-card">
+      <div class="eyebrow"><span class="status-pulse"></span> YOUR WRITING, AT A GLANCE</div>
+      <h1>Recent <span>checks.</span></h1>
+      <p class="standalone-intro" id="history-intro">Your recent checks will appear here.</p>
+      <div class="history-list" id="history-list"></div>
+      <div class="history-footer">
+        <button type="button" class="text-button" id="clear-history" hidden>Clear history</button>
+        <a class="again-button" id="history-sign-in" href="login.html" hidden>Log in to see history</a>
+        <a class="check-button history-cta" href="index.html#checker">Check some writing</a>
+      </div>
+      <p class="local-notice">History is stored in this browser on this device. It is not synced to an account server.</p>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html" aria-label="Polish home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>polish<span class="brand-dot">.</span></span></a><span>Made for the words you mean.</span><div class="footer-links"><a href="contact.html">Contact us</a><a href="index.html">Home</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="auth.js"></script>
+</body>
+</html>

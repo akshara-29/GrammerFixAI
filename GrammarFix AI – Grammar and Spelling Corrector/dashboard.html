@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Dashboard — Polish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Polish home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>polish<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#checker">Checker</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="contact.html">Contact us</a></nav>
+    <div class="account-actions" id="guest-actions"><a class="nav-button sign-in-link" href="login.html">Log in</a><a class="top-cta" href="register.html">Register <span aria-hidden="true">↗</span></a></div>
+    <div class="account-actions" id="user-actions" hidden><span class="user-greeting" id="user-greeting"></span><a class="top-cta logout-button" href="logout.html">Log out <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main class="standalone-main dashboard-main">
+    <section class="standalone-card dashboard-card">
+      <div class="eyebrow"><span class="status-pulse"></span> YOUR WRITING, IN ONE PLACE</div>
+      <h1>Hello, <span id="dashboard-user-name">writer.</span></h1>
+      <p class="standalone-intro" id="dashboard-intro">A quick look at your recent writing activity.</p>
+      <section id="dashboard-auth-required" class="dashboard-auth-required" hidden>
+        <p>Log in or create an account to see your personal dashboard and saved checks.</p>
+        <div class="dashboard-shortcuts"><a class="check-button" href="login.html">Log in</a><a class="secondary-link" href="register.html">Create an account</a></div>
+      </section>
+      <div id="dashboard-summary" hidden>
+        <div class="dashboard-stats">
+          <article class="dashboard-stat"><span>CHECKS SAVED</span><strong id="dashboard-check-total">0</strong></article>
+          <article class="dashboard-stat"><span>FIXES FOUND</span><strong id="dashboard-fix-total">0</strong></article>
+          <article class="dashboard-stat"><span>LATEST CHECK</span><strong class="dashboard-last" id="dashboard-last-check">—</strong></article>
+        </div>
+        <div class="dashboard-section-heading"><h2>Recent checks</h2><a href="history.html">View all →</a></div>
+        <div class="history-list" id="dashboard-recent"></div>
+        <div class="dashboard-shortcuts">
+          <a class="check-button" href="index.html#checker">Check new writing <span aria-hidden="true">→</span></a>
+          <a class="secondary-link" href="contact.html">Contact us</a>
+        </div>
+      </div>
+      <p class="local-notice">Dashboard data is stored in this browser on this device. It is not synced to an account server.</p>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html" aria-label="Polish home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>polish<span class="brand-dot">.</span></span></a><span>Made for the words you mean.</span><div class="footer-links"><a href="contact.html">Contact us</a><a href="index.html">Home</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="auth.js"></script>
+</body>
+</html>

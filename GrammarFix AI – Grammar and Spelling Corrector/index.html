@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="A beautiful, simple grammar and spelling checker.">
+  <title>Polish — Grammar, beautifully done</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <header class="topbar" id="home">
+    <a class="brand" href="index.html" aria-label="Polish home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>polish<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#checker">Checker</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="account-actions" id="guest-actions">
+      <a class="nav-button sign-in-link" href="login.html">Log in</a>
+      <a class="top-cta" href="register.html">Register <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="account-actions" id="user-actions" hidden>
+      <span class="user-greeting" id="user-greeting"></span>
+      <a class="top-cta logout-button" href="logout.html">Log out <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="status-pulse"></span> YOUR WORDS, AT THEIR BEST</div>
+      <h1 id="hero-title">A little polish.<br><span>A lot more you.</span></h1>
+      <p>Clear writing starts here. Catch spelling slips and grammar hiccups<br class="desktop-break"> in seconds, then get right back to what you do best.</p>
+      <div class="hero-note"><span class="sparkle" aria-hidden="true">✦</span> Free to use <i></i> No sign-up needed <i></i> Your text stays yours</div>
+    </section>
+
+    <section class="workspace" id="checker" aria-label="Grammar checker">
+      <div class="workspace-top">
+        <div class="workspace-title">
+          <div class="mini-mark" aria-hidden="true">✳</div>
+          <div>
+            <h2>Writing workspace</h2>
+            <p>Make every word feel right.</p>
+          </div>
+        </div>
+        <div class="secure-label"><span aria-hidden="true">⌑</span> PRIVATE BY DESIGN</div>
+      </div>
+
+      <div class="editor-grid">
+        <section class="editor-card" aria-labelledby="input-title">
+          <div class="card-heading">
+            <div>
+              <span class="step-label">01 / YOUR DRAFT</span>
+              <h3 id="input-title">Drop your words here</h3>
+            </div>
+            <button type="button" class="icon-button clear-button" id="clear-button" aria-label="Clear text" title="Clear text">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            </button>
+          </div>
+          <label class="sr-only" for="input-text">Text to check</label>
+          <textarea id="input-text" maxlength="10000" placeholder="Paste or type your text here..."></textarea>
+          <div class="editor-tools">
+            <button type="button" class="sample-button" id="sample-button"><span aria-hidden="true">✦</span> Try a sample</button>
+            <span class="word-count" id="word-count">0 / 10,000 characters</span>
+          </div>
+          <div class="options-row">
+            <label class="select-label" for="check-type">CHECK FOR
+              <select id="check-type">
+                <option value="full">Grammar + spelling</option>
+                <option value="spelling">Spelling only</option>
+                <option value="grammar">Grammar only</option>
+              </select>
+            </label>
+            <label class="select-label" for="language">LANGUAGE
+              <select id="language">
+                <option value="en">English (US)</option>
+                <option value="en-gb">English (UK)</option>
+                <option value="auto">Auto-detect</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="check-button" id="check-button">
+            <span class="button-sparkle" aria-hidden="true">✳</span>
+            <span class="button-label">Check my writing</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">♧</span> Checks run in your browser. Signed-in history stays on this device.</p>
+        </section>
+
+        <section class="results-card" aria-labelledby="result-title" aria-live="polite">
+          <div class="results-heading">
+            <div>
+              <span class="step-label">02 / THE FINISHED VERSION</span>
+              <h3 id="result-title">Your polished text</h3>
+            </div>
+            <div class="result-actions" aria-label="Result actions">
+              <button type="button" class="icon-button" id="copy-button" aria-label="Copy corrected text" title="Copy corrected text">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+              <button type="button" class="icon-button" id="download-button" aria-label="Download corrected text" title="Download corrected text">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+              </button>
+              <button type="button" class="icon-button" id="share-button" aria-label="Share corrected text" title="Share corrected text">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="result-placeholder" id="result-placeholder">
+              <div class="placeholder-art" aria-hidden="true"><span>✦</span><span>✳</span><span>✧</span></div>
+              <p>Your better-written version<br>will show up right here.</p>
+              <span>Ready when you are.</span>
+            </div>
+            <div class="result-content" id="result-content" hidden>
+              <div class="result-meta">
+                <span class="result-status" id="result-status"></span>
+                <span id="result-word-count"></span>
+              </div>
+              <p class="corrected-text" id="corrected-text"></p>
+              <div class="changes-section">
+                <div class="changes-title"><span aria-hidden="true">✳</span> LITTLE FIXES, BIG DIFFERENCE <span class="change-count" id="change-count">0</span></div>
+                <ul id="changes-list"></ul>
+              </div>
+            </div>
+          </div>
+          <div class="results-footer">
+            <span class="result-hint" id="result-hint">A fresh start is one click away.</span>
+            <button type="button" class="again-button" id="again-button" disabled><span aria-hidden="true">↻</span> Check again</button>
+          </div>
+        </section>
+      </div>
+      <div class="workspace-bottom"><span>✦</span> A calmer way to write with confidence.</div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="eyebrow">GOOD WRITING, MADE EASY</div>
+      <h2>Three steps. <span>Zero stress.</span></h2>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-icon step-icon-purple">01</div><h3>Bring your draft</h3><p>Paste your writing into the workspace. An email, a post, or a note to yourself.</p></article>
+        <article class="step-card"><div class="step-icon step-icon-blue">02</div><h3>Give it a check</h3><p>Pick what to check, then let Polish catch the little things you might have missed.</p></article>
+        <article class="step-card" id="about"><div class="step-icon step-icon-pink">03</div><h3>Make it yours</h3><p>Review your fixes, copy the finished version, and share it with the world.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="index.html" aria-label="Polish home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>polish<span class="brand-dot">.</span></span></a><span>Made for the words you mean.</span><div class="footer-links"><a href="contact.html">Contact us</a><a href="#checker">Back to your draft ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
